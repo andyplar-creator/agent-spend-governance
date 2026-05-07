@@ -1,0 +1,46 @@
+{
+  "name": "agent-spend-governance",
+  "version": "0.1.0",
+  "description": "Policy-first spend governance layer for AI agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andyplar-creator/agent-spend-governance"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --env-file=.env node_modules/.bin/tsx src/index.ts",
+    "test": "vitest run",
+    "test:plugin": "vitest run tests/agent-spend-plugin.test.ts",
+    "test:watch": "vitest watch",
+    "test:e2e": "node --env-file=.env node_modules/.bin/vitest run tests/e2e.test.ts",
+    "seller": "node --env-file=.env node_modules/.bin/tsx src/server/test-seller.ts",
+    "balance": "node --env-file=.env node_modules/.bin/tsx src/wallet/check-balance.ts",
+    "dashboard": "node --env-file=.env node_modules/.bin/tsx src/server/dashboard.ts"
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "^0.10.4",
+    "@coinbase/cdp-sdk": "^1.38.0",
+    "@x402/evm": "^2.9.0",
+    "@x402/express": "^2.9.0",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.0",
+    "graphql": "^16.13.2",
+    "pino": "^9.5.0",
+    "viem": "^2.47.0",
+    "yaml": "^2.6.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

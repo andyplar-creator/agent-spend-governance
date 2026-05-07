@@ -1,0 +1,38 @@
+version: 1
+
+global:
+  daily_limit_usdc: 10.00
+  weekly_limit_usdc: 50.00
+  monthly_limit_usdc: 150.00
+  max_single_tx_usdc: 2.00
+  approval_required_above_usdc: 5.00
+  kill_switch: false
+
+allowed_endpoints:
+  - pattern: "api.openweathermap.org/*"
+    max_per_request_usdc: 0.01
+    daily_limit_usdc: 1.00
+    category: "weather_data"
+  - pattern: "api.exchangerate-api.com/*"
+    max_per_request_usdc: 0.005
+    daily_limit_usdc: 0.50
+    category: "exchange_rates"
+  - pattern: "localhost:3402/*"
+    max_per_request_usdc: 0.05
+    daily_limit_usdc: 5.00
+    category: "test"
+
+blocked_endpoints:
+  - pattern: "*.gambling.*"
+  - pattern: "*.adult.*"
+
+blocked_addresses:
+  - address: "0x0000000000000000000000000000000000000000"
+    reason: "zero address"
+
+alerts:
+  on_policy_fail: true
+  on_daily_limit_80pct: true
+  on_unknown_endpoint: true
+  channels:
+    - type: "console"
